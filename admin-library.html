@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Library Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#eef2f7; margin:0; padding:20px; }
+    h1 { text-align:center; color:#2c3e50; }
+    form { background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); margin-bottom:20px; }
+    input, select, button { width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:5px; }
+    button { background:#3498db; color:#fff; border:none; cursor:pointer; font-weight:bold; }
+    button:hover { background:#2980b9; }
+    .book-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
+    .book { background:#fff; padding:15px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); position:relative; }
+    .delete-btn { position:absolute; top:10px; right:10px; background:red; color:#fff; border:none; padding:5px 10px; cursor:pointer; border-radius:5px; }
+    .status.available { color:green; font-weight:bold; }
+    .status.borrowed { color:red; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <h1>Admin Library Management</h1>
+
+  <form id="addBookForm">
+    <input type="text" id="title" placeholder="Book Title" required>
+    <input type="text" id="author" placeholder="Author" required>
+    <select id="status">
+      <option value="available">Available</option>
+      <option value="borrowed">Borrowed</option>
+    </select>
+    <button type="submit">Add Book</button>
+  </form>
+
+  <div class="book-list" id="bookList"></div>
+
+  <script>
+    const form = document.getElementById("addBookForm");
+    const bookList = document.getElementById("bookList");
+
+    function saveBooks() {
+      const books = [];
+      document.querySelectorAll(".book").forEach(book => {
+        books.push({
+          title: book.querySelector("h3").textContent,
+          author: book.querySelector("p strong").nextSibling.textContent.trim(),
+          status: book.querySelector(".status").textContent.toLowerCase()
+        });
+      });
+      localStorage.setItem("libraryBooks", JSON.stringify(books));
+    }
+
+    function loadBooks() {
+      const books = JSON.parse(localStorage.getItem("libraryBooks")) || [];
+      bookList.innerHTML = "";
+      books.forEach(book => {
+        const bookDiv = document.createElement("div");
+        bookDiv.classList.add("book");
+        bookDiv.innerHTML = `
+          <button class="delete-btn" onclick="deleteBook(this)">X</button>
+          <h3>${book.title}</h3>
+          <p><strong>Author:</strong> ${book.author}</p>
+          <p><span class="status ${book.status}">${book.status.charAt(0).toUpperCase() + book.status.slice(1)}</span></p>
+        `;
+        bookList.appendChild(bookDiv);
+      });
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const title = document.getElementById("title").value;
+      const author = document.getElementById("author").value;
+      const status = document.getElementById("status").value;
+
+      const bookDiv = document.createElement("div");
+      bookDiv.classList.add("book");
+      bookDiv.innerHTML = `
+        <button class="delete-btn" onclick="deleteBook(this)">X</button>
+        <h3>${title}</h3>
+        <p><strong>Author:</strong> ${author}</p>
+        <p><span class="status ${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</span></p>
+      `;
+      bookList.appendChild(bookDiv);
+      saveBooks();
+      form.reset();
+    });
+
+    function deleteBook(button) {
+      button.parentElement.remove();
+      saveBooks();
+    }
+
+    document.addEventListener("DOMContentLoaded", loadBooks);
+  </script>
+</body>
+</html>

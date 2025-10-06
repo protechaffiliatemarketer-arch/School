@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - View Applications</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Arial, sans-serif; 
+      margin: 0; padding: 0; 
+      background: #f4f6f9; color: #333; 
+    }
+    header {
+      background: #2c3e50; color: #fff;
+      padding: 15px; text-align: center;
+    }
+    .container {
+      max-width: 1000px; margin: 30px auto; padding: 20px;
+      background: #fff; border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    h2 { color: #2c3e50; margin-bottom: 20px; text-align: center; }
+    .actions {
+      display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 15px;
+    }
+    button {
+      padding: 8px 15px; border: none; border-radius: 6px; cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-danger { background: #e74c3c; color: #fff; }
+    .btn-danger:hover { background: #c0392b; }
+    .btn-success { background: #27ae60; color: #fff; }
+    .btn-success:hover { background: #1e8449; }
+    .btn-primary { background: #2980b9; color: #fff; }
+    .btn-primary:hover { background: #1f618d; }
+    table {
+      width: 100%; border-collapse: collapse; margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 12px; text-align: left;
+    }
+    th {
+      background: #2c3e50; color: white;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Panel - Applications </h1>
+  </header>
+
+  <div class="container">
+    <h2>Submitted Applications</h2>
+
+    <div class="actions">
+      <button class="btn-success" onClick="exportCSV()">Export to Excel (CSV)</button>
+      <button class="btn-primary" onClick="exportPDF()">Export to PDF</button>
+    </div>
+
+    <table id="applicationsTable">
+      <thead>
+        <tr>
+          <th>Full Name</th>
+          <th>DOB</th>
+          <th>Class</th>
+          <th>Guardian</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Submitted</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Applications will be loaded here -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- jsPDF CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    function loadApplications() {
+      const applications = JSON.parse(localStorage.getItem("applications")) || [];
+      const tbody = document.querySelector("#applicationsTable tbody");
+      tbody.innerHTML = "";
+
+      applications.forEach((app, index) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${app.fullname}</td>
+          <td>${app.dob}</td>
+          <td>${app.class}</td>
+          <td>${app.guardian}</td>
+          <td>${app.phone}</td>
+          <td>${app.address}</td>
+          <td>${app.submittedAt}</td>
+          <td><button class="btn-danger" onclick="deleteApplication(${index})">Delete</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function deleteApplication(index) {
+      let applications = JSON.parse(localStorage.getItem("applications")) || [];
+      applications.splice(index, 1);
+      localStorage.setItem("applications", JSON.stringify(applications));
+      loadApplications();
+    }
+
+    function exportCSV() {
+      const applications = JSON.parse(localStorage.getItem("applications")) || [];
+      if (applications.length === 0) { alert("No applications to export"); return; }
+
+      let csvContent = "data:text/csv;charset=utf-8,"
+        + ["Full Name,DOB,Class,Guardian,Phone,Address,Submitted"].join(",") + "\n";
+
+      applications.forEach(app => {
+        csvContent += [
+          app.fullname, app.dob, app.class, app.guardian, app.phone, app.address, app.submittedAt
+        ].map(v => `"${v}"`).join(",") + "\n";
+      });
+
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "applications.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function exportPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      const applications = JSON.parse(localStorage.getItem("applications")) || [];
+      if (applications.length === 0) { alert("No applications to export"); return; }
+
+      doc.setFontSize(14);
+      doc.text("School Applications", 14, 20);
+
+      let y = 30;
+      applications.forEach((app, i) => {
+        doc.setFontSize(10);
+        doc.text(`${i+1}. ${app.fullname}, ${app.dob}, ${app.class}, ${app.guardian}, ${app.phone}, ${app.address}, Submitted: ${app.submittedAt}`, 14, y);
+        y += 10;
+        if (y > 280) { doc.addPage(); y = 20; }
+      });
+
+      doc.save("applications.pdf");
+    }
+
+    // Load on page start
+    window.onload = loadApplications;
+  </script>
+</body>
+</html>

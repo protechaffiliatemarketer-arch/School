@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Students - Admin Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+    }
+
+    header nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    header nav ul li {
+      margin-left: 20px;
+    }
+
+    header nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    header nav ul li a:hover {
+      color: #1abc9c;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    table th {
+      background: #1abc9c;
+      color: #fff;
+    }
+
+    /* Form */
+    .form-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #1abc9c;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #16a085;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Admin Portal - Manage Students</h1>
+    <nav>
+      <ul>
+        <li><a href="admin-dashboard.html">Dashboard</a></li>
+        <li><a href="admin-login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Student Records</h2>
+
+    <!-- Student Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Class</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable">
+        <tr>
+          <td>001</td>
+          <td>Mary Johnson</td>
+          <td>Grade 6</td>
+          <td><button onclick="removeRow(this)">Remove</button></td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>James Smith</td>
+          <td>Grade 7</td>
+          <td><button onclick="removeRow(this)">Remove</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Add Student Form -->
+    <div class="form-box">
+      <h3>Add New Student</h3>
+      <form id="studentForm">
+        <div class="form-group">
+          <label for="studentId">Student ID</label>
+          <input type="text" id="studentId" required>
+        </div>
+        <div class="form-group">
+          <label for="studentName">Name</label>
+          <input type="text" id="studentName" required>
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Class</label>
+          <input type="text" id="studentClass" required>
+        </div>
+        <button type="submit">Add Student</button>
+      </form>
+    </div>
+  </div>
+
+ <script>
+  const form = document.getElementById("studentForm");
+  const table = document.getElementById("studentTable");
+
+  // Load students from localStorage when page opens
+  let students = JSON.parse(localStorage.getItem("students")) || [];
+  renderStudents();
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const id = document.getElementById("studentId").value.trim();
+    const name = document.getElementById("studentName").value.trim();
+    const studentClass = document.getElementById("studentClass").value.trim();
+
+    if(!id || !name || !studentClass) return;
+
+    // Add to array
+    students.push({ id, name, studentClass });
+
+    // Save to localStorage
+    localStorage.setItem("students", JSON.stringify(students));
+
+    // Re-render table
+    renderStudents();
+    form.reset();
+  });
+
+  function renderStudents() {
+    table.innerHTML = "";
+    students.forEach((s, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${s.id}</td>
+        <td>${s.name}</td>
+        <td>${s.studentClass}</td>
+        <td><button onclick="removeStudent(${index})">Remove</button></td>
+      `;
+      table.appendChild(row);
+    });
+  }
+
+  function removeStudent(index) {
+    students.splice(index, 1);
+    localStorage.setItem("students", JSON.stringify(students));
+    renderStudents();
+  }
+</script>
+
+
+</body>
+</html>

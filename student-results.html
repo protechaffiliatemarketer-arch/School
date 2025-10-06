@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Results</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f6f9; color: #333;
+    }
+    header {
+      background: #2c3e50; color: #fff;
+      padding: 15px; text-align: center;
+    }
+    .container {
+      max-width: 700px; margin: 40px auto; padding: 20px;
+      background: #fff; border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    h2 { color: #2c3e50; margin-bottom: 15px; }
+    input {
+      width: 100%; padding: 12px;
+      border: 1px solid #ccc; border-radius: 8px;
+      margin-bottom: 15px; font-size: 1rem;
+    }
+    button {
+      background: #1abc9c; color: #fff;
+      border: none; padding: 12px 20px;
+      border-radius: 8px; cursor: pointer;
+      transition: background 0.3s;
+      font-size: 1rem;
+    }
+    button:hover { background: #16a085; }
+    table {
+      width: 100%; border-collapse: collapse; margin-top: 20px;
+    }
+    th, td {
+      padding: 12px; border: 1px solid #ddd; text-align: center;
+    }
+    th { background: #2c3e50; color: #fff; }
+    .no-results {
+      margin-top: 20px; color: #e74c3c;
+      font-weight: bold; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Portal - Results</h1>
+  </header>
+
+  <div class="container">
+    <h2>Check Your Results</h2>
+    <input type="text" id="studentIdInput" placeholder="Enter your Student ID">
+    <button onclick="fetchResults()">View Results</button>
+
+    <div id="resultsContainer"></div>
+  </div>
+
+  <script>
+    function fetchResults() {
+      const studentId = document.getElementById('studentIdInput').value.trim();
+      const resultsContainer = document.getElementById('resultsContainer');
+
+      if (!studentId) {
+        resultsContainer.innerHTML = "<p class='no-results'>Please enter your Student ID.</p>";
+        return;
+      }
+
+      let results = JSON.parse(localStorage.getItem("results")) || [];
+      let studentResults = results.filter(r => r.id === studentId);
+
+      if (studentResults.length === 0) {
+        resultsContainer.innerHTML = "<p class='no-results'>No results found for Student ID: " + studentId + "</p>";
+        return;
+      }
+
+      let table = `
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Student ID</th>
+              <th>Subject</th>
+              <th>Score</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      studentResults.forEach(r => {
+        table += `
+          <tr>
+            <td>${r.name}</td>
+            <td>${r.id}</td>
+            <td>${r.subject}</td>
+            <td>${r.score}</td>
+            <td>${r.grade}</td>
+          </tr>
+        `;
+      });
+
+      table += `</tbody></table>`;
+      resultsContainer.innerHTML = table;
+    }
+  </script>
+</body>
+</html>

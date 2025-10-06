@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Library</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#eef2f7; margin:0; padding:20px; }
+    h1 { text-align:center; color:#2c3e50; }
+    .book-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; margin-top:20px; }
+    .book { background:#fff; padding:15px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    .status.available { color:green; font-weight:bold; }
+    .status.borrowed { color:red; font-weight:bold; }
+  </style>
+</head>
+<body>
+  <h1> Student Library</h1>
+  <div class="book-list" id="bookList"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const bookList = document.getElementById("bookList");
+      const books = JSON.parse(localStorage.getItem("libraryBooks")) || [];
+      bookList.innerHTML = "";
+      books.forEach(book => {
+        const bookDiv = document.createElement("div");
+        bookDiv.classList.add("book");
+        bookDiv.innerHTML = `
+          <h3>${book.title}</h3>
+          <p><strong>Author:</strong> ${book.author}</p>
+          <p><span class="status ${book.status}">${book.status.charAt(0).toUpperCase() + book.status.slice(1)}</span></p>
+        `;
+        bookList.appendChild(bookDiv);
+      });
+    });
+  </script>
+</body>
+</html>

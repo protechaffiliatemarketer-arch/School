@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Manage Results</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+    header { background: #2c3e50; color: white; padding: 15px; text-align: center; }
+    .container {
+      max-width: 900px; margin: 40px auto; background: white; padding: 30px;
+      border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    h2 { margin-bottom: 20px; color: #2c3e50; text-align: center; }
+    form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
+    input {
+      padding: 10px; border: 1px solid #ccc; border-radius: 6px;
+    }
+    button {
+      padding: 10px 14px; border: none; border-radius: 6px; cursor: pointer;
+      background: #1abc9c; color: white; font-size: 0.9rem;
+    }
+    button:hover { background: #16a085; }
+    .top-actions {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+    }
+    .search-box input {
+      width: 250px; padding: 8px; border: 1px solid #bbb; border-radius: 6px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+    th { background: #1abc9c; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    .actions button {
+      margin: 0 3px; font-size: 0.85rem;
+    }
+    .edit-btn { background: #3498db; }
+    .edit-btn:hover { background: #2980b9; }
+    .delete-btn { background: #e74c3c; }
+    .delete-btn:hover { background: #c0392b; }
+    .export-btn { background: #f39c12; }
+    .export-btn:hover { background: #d68910; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Panel - Manage Results</h1>
+  </header>
+
+  <div class="container">
+    <h2 id="formTitle">Add New Result</h2>
+    <form id="resultForm">
+      <input type="text" id="studentName" placeholder="Student Name" required>
+      <input type="text" id="studentId" placeholder="Student ID" required>
+      <input type="text" id="subject" placeholder="Subject" required>
+      <input type="number" id="score" placeholder="Score" required>
+      <input type="text" id="grade" placeholder="Grade" required>
+      <button type="submit" id="submitBtn">Add Result</button>
+    </form>
+
+    <h2>All Results</h2>
+
+    <div class="top-actions">
+      <!-- ?? Search box -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by Name or ID...">
+      </div>
+      <!-- ?? Export button -->
+      <button class="export-btn" onclick="exportResults()">Export CSV</button>
+    </div>
+
+    <div id="resultsTable"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("resultForm");
+    const resultsTable = document.getElementById("resultsTable");
+    const formTitle = document.getElementById("formTitle");
+    const submitBtn = document.getElementById("submitBtn");
+    const searchInput = document.getElementById("searchInput");
+
+    let results = JSON.parse(localStorage.getItem("results")) || [];
+    let editIndex = -1; // -1 means we're not editing
+
+    function renderResults(filter = "") {
+      let filteredResults = results.filter(r =>
+        r.name.toLowerCase().includes(filter.toLowerCase()) ||
+        r.id.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      if (filteredResults.length === 0) {
+        resultsTable.innerHTML = "<p>No results found.</p>";
+        return;
+      }
+
+      let table = `
+        <table>
+          <tr>
+            <th>Student Name</th>
+            <th>Student ID</th>
+            <th>Subject</th>
+            <th>Score</th>
+            <th>Grade</th>
+            <th>Actions</th>
+          </tr>
+      `;
+      filteredResults.forEach((r, index) => {
+        table += `
+          <tr>
+            <td>${r.name}</td>
+            <td>${r.id}</td>
+            <td>${r.subject}</td>
+            <td>${r.score}</td>
+            <td>${r.grade}</td>
+            <td class="actions">
+              <button class="edit-btn" onclick="editResult(${results.indexOf(r)})">Edit</button>
+              <button class="delete-btn" onclick="deleteResult(${results.indexOf(r)})">Delete</button>
+            </td>
+          </tr>
+        `;
+      });
+      table += `</table>`;
+      resultsTable.innerHTML = table;
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("studentName").value.trim();
+      const id = document.getElementById("studentId").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const score = document.getElementById("score").value.trim();
+      const grade = document.getElementById("grade").value.trim();
+
+      if (editIndex === -1) {
+        results.push({ name, id, subject, score, grade });
+      } else {
+        results[editIndex] = { name, id, subject, score, grade };
+        editIndex = -1;
+        formTitle.textContent = "Add New Result";
+        submitBtn.textContent = "Add Result";
+      }
+
+      localStorage.setItem("results", JSON.stringify(results));
+      renderResults(searchInput.value);
+      form.reset();
+    });
+
+    function editResult(index) {
+      const r = results[index];
+      document.getElementById("studentName").value = r.name;
+      document.getElementById("studentId").value = r.id;
+      document.getElementById("subject").value = r.subject;
+      document.getElementById("score").value = r.score;
+      document.getElementById("grade").value = r.grade;
+
+      editIndex = index;
+      formTitle.textContent = "Edit Result";
+      submitBtn.textContent = "Update Result";
+    }
+
+    function deleteResult(index) {
+      results.splice(index, 1);
+      localStorage.setItem("results", JSON.stringify(results));
+      renderResults(searchInput.value);
+    }
+
+    // ?? Search
+    searchInput.addEventListener("input", () => {
+      renderResults(searchInput.value);
+    });
+
+    // ?? Export results to CSV
+    function exportResults() {
+      if (results.length === 0) {
+        alert("No results to export.");
+        return;
+      }
+
+      let csv = "Student Name,Student ID,Subject,Score,Grade\n";
+      results.forEach(r => {
+        csv += `${r.name},${r.id},${r.subject},${r.score},${r.grade}\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = window.URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.setAttribute("hidden", "");
+      a.href = url;
+      a.download = "results.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    renderResults();
+  </script>
+</body>
+</html>

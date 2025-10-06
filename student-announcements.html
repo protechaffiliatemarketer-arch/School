@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Announcements - My School</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f4f6f9; color: #333; line-height: 1.6; }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    header h1 { font-size: 1.5rem; }
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 25px; }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #1abc9c; }
+
+    /* Hero */
+    .hero {
+      height: 30vh;
+      background: url('https://images.unsplash.com/photo-1596495577886-d920f1fb7238?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 70px;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      color: white;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    /* Announcements */
+    .announcements {
+      padding: 60px 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInUp 1s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.15);
+    }
+    .card h3 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    .card p {
+      margin-bottom: 10px;
+    }
+    .date {
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>My School</h1>
+    <nav>
+      <ul>
+        <li><a href="student-dashboard.html">Dashboard</a></li>
+        <li><a href="student-results.html">Results</a></li>
+        <li><a href="student-timetable.html">Timetable</a></li>
+        <li><a href="student-announcements.html">Announcements</a></li>
+        <li><a href="index.html">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>School Announcements</h2>
+  </section>
+
+  <!-- Announcements Section -->
+  <section class="announcements">
+    <div class="card">
+      <h3>Inter-House Sports 2025</h3>
+      <p>The annual inter-house sports competition will take place on <strong>March 12, 2025</strong>. All students are encouraged to participate actively.</p>
+      <span class="date">Posted: Feb 20, 2025</span>
+    </div>
+    <div class="card">
+      <h3>Mid-Term Exams</h3>
+      <p>Mid-term exams are scheduled for <strong>April 3 - April 7, 2025</strong>. Timetables will be shared with class reps soon.</p>
+      <span class="date">Posted: Feb 25, 2025</span>
+    </div>
+    <div class="card">
+      <h3>Parent-Teacher Meeting</h3>
+      <p>The next PTM will be held on <strong>April 15, 2025</strong> in the school auditorium. Attendance is compulsory for all parents.</p>
+      <span class="date">Posted: Feb 27, 2025</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 My School. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

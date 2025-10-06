@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f6f9; color: #333;
+    }
+    header {
+      background: #2c3e50; color: #fff;
+      padding: 15px; text-align: center;
+    }
+    .container {
+      max-width: 800px; margin: 40px auto; padding: 20px;
+      background: #fff; border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 { color: #2c3e50; margin-bottom: 20px; }
+    p { margin: 5px 0; font-size: 1rem; }
+    .btn {
+      display: inline-block;
+      background: #1abc9c; color: #fff;
+      padding: 12px 20px; margin: 10px;
+      border-radius: 8px; text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn:hover { background: #16a085; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Dashboard</h1>
+  </header>
+
+  <div class="container">
+    <h2 id="welcomeMessage">Welcome to Your Dashboard</h2>
+    <p><strong>ID:</strong> <span id="studentId"></span></p>
+    <p><strong>Class:</strong> <span id="studentClass"></span></p>
+
+    <a href="student-results.html" class="btn">📊 View Results</a>
+    <a href="student-announcements.html" class="btn">📢 Announcements</a>
+    <a href="student-timetable.html" class="btn">📅 Timetable</a>
+	 <a href="student-library.html" class="btn">📅 Library</a>
+    <a href="#" class="btn" onClick="logout()">🚪 Logout</a>
+  </div>
+
+  <script>
+    // Get logged in student from localStorage
+    const student = JSON.parse(localStorage.getItem("loggedInStudent"));
+
+    if (!student) {
+      // If not logged in, go back to login
+      window.location.href = "student-login.html";
+    } else {
+      // Display student info
+      document.getElementById("welcomeMessage").innerText = `Welcome, ${student.name}`;
+      document.getElementById("studentId").innerText = student.id;
+      document.getElementById("studentClass").innerText = student.class;
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem("loggedInStudent");
+      window.location.href = "student-login.html";
+    }
+  </script>
+</body>
+</html>

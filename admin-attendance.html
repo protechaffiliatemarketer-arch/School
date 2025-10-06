@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Attendance</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f4f6f9; color: #333; line-height: 1.6; }
+
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 1.5rem; }
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 20px; }
+    nav ul li a {
+      text-decoration: none; color: #fff; font-weight: 500; transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #1abc9c; }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    h2 { margin-bottom: 20px; color: #2c3e50; }
+
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    form button {
+      padding: 12px 20px;
+      background: #1abc9c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    form button:hover { background: #16a085; }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background: #2c3e50;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Admin Portal</h1>
+    <nav>
+      <ul>
+        <li><a href="admin-dashboard.html">Dashboard</a></li>
+        <li><a href="admin-attendance.html">Attendance</a></li>
+        <li><a href="admin-results.html">Results</a></li>
+        <li><a href="admin-timetable.html">Timetable</a></li>
+        <li><a href="index.html">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Mark Attendance</h2>
+    <form id="attendanceForm">
+      <input type="text" id="studentName" placeholder="Student Name" required>
+      <input type="text" id="studentId" placeholder="Student ID" required>
+      <input type="date" id="date" required>
+      <select id="status" required>
+        <option value="">Select Status</option>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+        <option value="Late">Late</option>
+      </select>
+      <button type="submit">Add Attendance</button>
+    </form>
+
+    <h2>Attendance Records</h2>
+    <table id="attendanceTable">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById('attendanceForm');
+    const tableBody = document.querySelector('#attendanceTable tbody');
+
+    // Load saved attendance from localStorage
+    let attendance = JSON.parse(localStorage.getItem('attendance')) || [];
+
+    function renderAttendance() {
+      tableBody.innerHTML = '';
+      attendance.forEach(record => {
+        const row = `<tr>
+          <td>${record.name}</td>
+          <td>${record.id}</td>
+          <td>${record.date}</td>
+          <td>${record.status}</td>
+        </tr>`;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const record = {
+        name: document.getElementById('studentName').value,
+        id: document.getElementById('studentId').value,
+        date: document.getElementById('date').value,
+        status: document.getElementById('status').value
+      };
+      attendance.push(record);
+      localStorage.setItem('attendance', JSON.stringify(attendance));
+      renderAttendance();
+      form.reset();
+    });
+
+    renderAttendance();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Add Student</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1cc88a, #36b9cc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .admin-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .admin-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .admin-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .admin-box button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #1cc88a;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .admin-box button:hover {
+      background: #17a673;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-box">
+    <h2>Add Student</h2>
+    <input type="text" id="studentName" placeholder="Enter Full Name">
+    <input type="text" id="studentId" placeholder="Enter Student ID">
+    <button onClick="addStudent()">Add Student</button>
+    <p id="message" class="message"></p>
+  </div>
+
+  <script>
+    function addStudent() {
+      const name = document.getElementById("studentName").value.trim();
+      const id = document.getElementById("studentId").value.trim();
+      const message = document.getElementById("message");
+
+      if (!name || !id) {
+        message.style.display = "block";
+        message.className = "message error";
+        message.innerText = "Both fields are required.";
+        return;
+      }
+
+      // Get current students
+      let students = JSON.parse(localStorage.getItem("students")) || [];
+
+      // Check if ID already exists
+      if (students.some(s => s.id === id)) {
+        message.style.display = "block";
+        message.className = "message error";
+        message.innerText = "Student ID already exists!";
+        return;
+      }
+
+      // Add new student
+      students.push({ name, id });
+      localStorage.setItem("students", JSON.stringify(students));
+
+      // Success message
+      message.style.display = "block";
+      message.className = "message success";
+      message.innerText = `Student "${name}" added successfully!`;
+
+      // Clear inputs
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentId").value = "";
+    }
+  </script>
+
+</body>
+</html>

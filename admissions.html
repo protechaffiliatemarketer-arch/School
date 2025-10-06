@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My School - Admissions</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f4f6f9; color: #333; line-height: 1.6; }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px 50px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+    }
+    header h1 { font-size: 1.5rem; }
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 25px; }
+    nav ul li a { text-decoration: none; color: #fff; font-weight: 500; transition: color 0.3s; }
+    nav ul li a:hover { color: #1abc9c; }
+
+    .hero {
+      height: 40vh;
+      background: url('https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; margin-top: 70px;
+    }
+    .hero h2 { font-size: 2.5rem; color: white; }
+
+    .admissions {
+      padding: 80px 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .admissions div {
+      background: #fff; border-radius: 12px; padding: 30px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    .admissions h3 { margin-bottom: 15px; color: #2c3e50; }
+
+    form label { display: block; margin: 10px 0 5px; font-weight: bold; }
+    form input, form select, form textarea {
+      width: 100%; padding: 10px; margin-bottom: 15px;
+      border: 1px solid #ccc; border-radius: 8px;
+    }
+    form button {
+      background: #1abc9c; color: #fff; padding: 12px 20px;
+      border: none; border-radius: 8px; cursor: pointer;
+      font-size: 1rem; transition: background 0.3s;
+    }
+    form button:hover { background: #16a085; }
+
+    footer {
+      background: #2c3e50; color: #fff; text-align: center;
+      padding: 20px; margin-top: 30px;
+    }
+
+    @media(max-width: 900px) {
+      .admissions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ST.FRANKS INT. SCHOOL</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="news.html">News & Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Admissions</h2>
+  </section>
+
+  <section class="admissions">
+    <div>
+      <h3>Admission Requirements</h3>
+      <ul>
+        <li>Completed application form</li>
+        <li>Birth certificate (copy)</li>
+        <li>Previous academic records</li>
+        <li>Two passport-sized photographs</li>
+        <li>Entrance examination (where applicable)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Apply Online</h3>
+      <form id="admissionForm">
+        <label>Full Name</label>
+        <input type="text" id="fullname" required>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob" required>
+
+        <label>Class Applying For</label>
+        <select id="class" required>
+          <option value="">-- Select Class --</option>
+          <option value="Nursery">Nursery</option>
+          <option value="Primary">Primary</option>
+          <option value="JHS">JHS</option>
+          <option value="SHS">SHS</option>
+        </select>
+
+        <label>Parent/Guardian Name</label>
+        <input type="text" id="guardian" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required>
+
+        <label>Address</label>
+        <textarea id="address" rows="3" required></textarea>
+
+        <button type="submit">Submit Application</button>
+      </form>
+      <p id="successMsg" style="color:green; font-weight:bold; display:none;">✅ Application submitted successfully!</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 My School. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("admissionForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Collect form data
+      const application = {
+        fullname: document.getElementById("fullname").value,
+        dob: document.getElementById("dob").value,
+        class: document.getElementById("class").value,
+        guardian: document.getElementById("guardian").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        submittedAt: new Date().toLocaleString()
+      };
+
+      // Get existing applications
+      let applications = JSON.parse(localStorage.getItem("applications")) || [];
+      applications.push(application);
+
+      // Save back to localStorage
+      localStorage.setItem("applications", JSON.stringify(applications));
+
+      // Show success message
+      document.getElementById("successMsg").style.display = "block";
+      document.getElementById("admissionForm").reset();
+    });
+  </script>
+</body>
+</html>

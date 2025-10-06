@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - My School</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    /* Navbar */
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    header nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    header nav ul li {
+      margin-left: 25px;
+    }
+
+    header nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    header nav ul li a:hover {
+      color: #1abc9c;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .card p {
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .card a {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #1abc9c;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .card a:hover {
+      background: #16a085;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2c3e50;
+      color: #fff;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>Admin Dashboard</h1>
+    <nav>
+      <ul>
+        <li><a href="admin-dashboard.html">Dashboard</a></li>
+        <li><a href="index.html">School Site</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Dashboard Content -->
+  <section class="dashboard">
+    <div class="card">
+      <h3>Manage Students</h3>
+      <p>Add, update, or remove student records.</p>
+      <a href="admin-students.html">Go</a>
+    </div>
+    <div class="card">
+      <h3>Manage Staff</h3>
+      <p>View and update teacher and staff details.</p>
+      <a href="admin-staff.html">Go</a>
+    </div>
+    <div class="card">
+      <h3>Timetable</h3>
+      <p>Create and edit class schedules.</p>
+      <a href="admin-timetable.html">Go</a>
+    </div>
+    <div class="card">
+      <h3>Results</h3>
+      <p>Upload and publish student results.</p>
+      <a href="admin-results.html">Go</a>
+    </div>
+    <div class="card">
+      <h3>Announcements</h3>
+      <p>Post important school updates and events.</p>
+      <a href="admin-announcements.html">Go</a>
+    </div>
+    <div class="card">
+      <h3>Admission</h3>
+      <p>Access newly admitted students.</p>
+      <a href="admin-admissions.html">Go</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 My School. Admin Portal</p>
+  </footer>
+<script>
+  // Check if admin is logged in
+  if (localStorage.getItem("adminLoggedIn") !== "true") {
+    // If not logged in, send back to login
+    window.location.href = "admin-login.html";
+  }
+</script>
+
+</body>
+</html>

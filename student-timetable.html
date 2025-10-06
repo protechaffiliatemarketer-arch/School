@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Timetable</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin:0; padding:0; background:#f9f9f9; }
+    header { background:#34495e; color:#fff; padding:15px 50px; }
+    header h1 { margin:0; font-size:1.8rem; }
+    .container { padding:40px 50px; }
+    h2 { margin-bottom:20px; color:#34495e; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    table, th, td { border:1px solid #ddd; }
+    th, td { padding:12px; text-align:center; }
+    th { background:#3498db; color:white; }
+    tr:nth-child(even) { background:#f4f6f9; }
+    .empty-msg { margin-top:20px; font-size:1.1rem; color:#888; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Portal - Timetable</h1>
+  </header>
+
+  <div class="container">
+    <h2>Your Class Timetable</h2>
+    <table id="timetable">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Time</th>
+          <th>Subject</th>
+          <th>Class</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="empty-msg" id="emptyMsg" style="display:none;">No timetable available. Please check back later.</p>
+  </div>
+
+  <script>
+    const tableBody = document.querySelector("#timetable tbody");
+    const emptyMsg = document.getElementById("emptyMsg");
+
+    // Load timetable from localStorage
+    let timetable = JSON.parse(localStorage.getItem("timetable")) || [];
+
+    function renderTable() {
+      tableBody.innerHTML = "";
+      if (timetable.length === 0) {
+        emptyMsg.style.display = "block";
+        return;
+      }
+      emptyMsg.style.display = "none";
+      timetable.forEach(entry => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${entry.day}</td>
+          <td>${entry.time}</td>
+          <td>${entry.subject}</td>
+          <td>${entry.class}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>

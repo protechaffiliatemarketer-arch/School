@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Timetable Management</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin:0; padding:0; background:#f9f9f9; }
+    header { background:#2c3e50; color:#fff; padding:15px 50px; }
+    header h1 { margin:0; font-size:1.8rem; }
+    .container { padding:40px 50px; }
+    h2 { margin-bottom:20px; color:#2c3e50; }
+    form { display:flex; flex-wrap:wrap; gap:15px; margin-bottom:20px; }
+    input { padding:10px; border:1px solid #ccc; border-radius:6px; flex:1; min-width:150px; }
+    button { padding:10px 18px; border:none; border-radius:6px; cursor:pointer; font-weight:bold; }
+    button[type="submit"] { background:#27ae60; color:white; }
+    button[type="submit"]:hover { background:#219150; }
+    .clear-btn { background:#e74c3c; color:white; }
+    .clear-btn:hover { background:#c0392b; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    table, th, td { border:1px solid #ddd; }
+    th, td { padding:12px; text-align:center; }
+    th { background:#3498db; color:white; }
+    tr:nth-child(even) { background:#f4f6f9; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Portal - Manage Timetable</h1>
+  </header>
+
+  <div class="container">
+    <h2>Add / Manage Timetable</h2>
+    <form id="timetableForm">
+      <input type="text" id="day" placeholder="Day (e.g., Monday)" required>
+      <input type="text" id="time" placeholder="Time (e.g., 8:00 - 9:00)" required>
+      <input type="text" id="subject" placeholder="Subject" required>
+      <input type="text" id="class" placeholder="Class (e.g., JHS 1)" required>
+      <button type="submit">Add Entry</button>
+    </form>
+
+    <button class="clear-btn" id="clearTimetable">?? Clear Entire Timetable</button>
+
+    <table id="timetable">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Time</th>
+          <th>Subject</th>
+          <th>Class</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById("timetableForm");
+    const tableBody = document.querySelector("#timetable tbody");
+    const clearBtn = document.getElementById("clearTimetable");
+
+    let timetable = JSON.parse(localStorage.getItem("timetable")) || [];
+
+    function saveToLocalStorage() {
+      localStorage.setItem("timetable", JSON.stringify(timetable));
+    }
+
+    function renderTable() {
+      tableBody.innerHTML = "";
+      timetable.forEach((entry, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${entry.day}</td>
+          <td>${entry.time}</td>
+          <td>${entry.subject}</td>
+          <td>${entry.class}</td>
+          <td><button onclick="deleteEntry(${index})">Delete</button></td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const newEntry = {
+        day: document.getElementById("day").value,
+        time: document.getElementById("time").value,
+        subject: document.getElementById("subject").value,
+        class: document.getElementById("class").value
+      };
+      timetable.push(newEntry);
+      saveToLocalStorage();
+      renderTable();
+      form.reset();
+    });
+
+    function deleteEntry(index) {
+      timetable.splice(index, 1);
+      saveToLocalStorage();
+      renderTable();
+    }
+
+    clearBtn.addEventListener("click", function() {
+      if (confirm("Are you sure you want to clear the entire timetable?")) {
+        timetable = [];
+        saveToLocalStorage();
+        renderTable();
+      }
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

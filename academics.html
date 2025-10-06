@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My School - Academics</title>
+  <style>
+    /* Reset & Base */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f4f6f9; color: #333; line-height: 1.6; }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    header h1 { font-size: 1.5rem; }
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 25px; }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #1abc9c; }
+
+    /* Hero */
+    .hero {
+      height: 40vh;
+      background: url('https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 70px;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      color: white;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    /* Curriculum */
+    .curriculum {
+      padding: 70px 50px;
+      text-align: center;
+    }
+    .curriculum h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+    .curriculum p {
+      max-width: 800px;
+      margin: 0 auto;
+      color: #555;
+    }
+
+    /* Programs Grid */
+    .programs {
+      padding: 80px 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+    .program-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeInUp 1.5s ease;
+    }
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+    .program-card img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+    .program-card h4 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+    .program-card p { color: #555; }
+
+    /* Highlights */
+    .highlights {
+      background: #1abc9c;
+      color: white;
+      padding: 70px 50px;
+      text-align: center;
+    }
+    .highlights h3 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+    .highlight-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+    .highlight {
+      max-width: 250px;
+    }
+    .highlight h4 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .curriculum, .highlights { padding: 50px 20px; }
+      .programs { padding: 50px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>ST.FRANKS INT. SCHOOL</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="news.html">News & Events</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Academics at My School</h2>
+  </section>
+
+  <!-- Curriculum Overview -->
+  <section class="curriculum">
+    <h3>Curriculum Overview</h3>
+    <p>
+      Our academic programs are designed to nurture critical thinking, creativity, and problem-solving skills. 
+      We follow a well-rounded curriculum that balances core academics with extracurricular activities, preparing students for higher education and beyond.
+    </p>
+  </section>
+
+  <!-- Programs -->
+  <section class="programs">
+    <div class="program-card">
+      <img src="https://img.icons8.com/color/96/physics.png" alt="Science">
+      <h4>Science Stream</h4>
+      <p>Subjects include Physics, Chemistry, Biology, and Mathematics. Designed for students aspiring for careers in medicine, engineering, and research.</p>
+    </div>
+    <div class="program-card">
+      <img src="https://img.icons8.com/color/96/books.png" alt="Arts">
+      <h4>Arts & Humanities</h4>
+      <p>Subjects include Literature, History, Languages, and Social Studies. Perfect for students interested in culture, communication, and creative industries.</p>
+    </div>
+    <div class="program-card">
+      <img src="https://img.icons8.com/color/96/economic-improvement.png" alt="Business">
+      <h4>Business & Commerce</h4>
+      <p>Subjects include Accounting, Economics, Business Studies, and ICT. Prepares students for entrepreneurship, commerce, and management careers.</p>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="highlights">
+    <h3>Why Choose Our Academics?</h3>
+    <div class="highlight-items">
+      <div class="highlight">
+        <h4>Expert Teachers</h4>
+        <p>Our experienced faculty bring knowledge, passion, and dedication into every classroom.</p>
+      </div>
+      <div class="highlight">
+        <h4>Modern Facilities</h4>
+        <p>Science labs, computer centers, and a rich library to support effective learning.</p>
+      </div>
+      <div class="highlight">
+        <h4>Holistic Learning</h4>
+        <p>Balancing academics with extracurricular activities for overall student growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 My School. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

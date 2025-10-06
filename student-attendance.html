@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student - Attendance</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f4f6f9; color: #333; line-height: 1.6; }
+
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 1.5rem; }
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 20px; }
+    nav ul li a {
+      text-decoration: none; color: #fff; font-weight: 500; transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #1abc9c; }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    h2 { margin-bottom: 20px; color: #2c3e50; }
+
+    form input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    form button {
+      padding: 12px 20px;
+      background: #1abc9c;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    form button:hover { background: #16a085; }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+      display: none;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background: #2c3e50;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Student Portal</h1>
+    <nav>
+      <ul>
+        <li><a href="student-dashboard.html">Dashboard</a></li>
+        <li><a href="student-attendance.html">Attendance</a></li>
+        <li><a href="student-results.html">Results</a></li>
+        <li><a href="student-timetable.html">Timetable</a></li>
+        <li><a href="index.html">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>View Attendance</h2>
+    <form id="attendanceForm">
+      <input type="text" id="studentId" placeholder="Enter Your Student ID" required>
+      <button type="submit">View Attendance</button>
+    </form>
+
+    <table id="attendanceTable">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById('attendanceForm');
+    const table = document.getElementById('attendanceTable');
+    const tableBody = document.querySelector('#attendanceTable tbody');
+
+    let attendance = JSON.parse(localStorage.getItem('attendance')) || [];
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const studentId = document.getElementById('studentId').value.trim();
+      const records = attendance.filter(record => record.id === studentId);
+
+      tableBody.innerHTML = '';
+      if (records.length > 0) {
+        table.style.display = 'table';
+        records.forEach(record => {
+          const row = `<tr>
+            <td>${record.date}</td>
+            <td>${record.status}</td>
+          </tr>`;
+          tableBody.innerHTML += row;
+        });
+      } else {
+        table.style.display = 'none';
+        alert("No attendance records found for this ID.");
+      }
+    });
+  </script>
+
+</body>
+</html>

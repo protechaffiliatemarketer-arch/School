@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My School - About Us</title>
+  <style>
+    /* Reset & Base */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f4f6f9; color: #333; line-height: 1.6; }
+
+    /* Navbar */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: #2c3e50; color: #fff;
+      padding: 15px 50px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+    }
+    header h1 { font-size: 1.5rem; }
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 25px; }
+    nav ul li a {
+      text-decoration: none; color: #fff;
+      font-weight: 500; transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #1abc9c; }
+
+    /* Hero */
+    .hero {
+      height: 40vh;
+      background:url('https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; margin-top: 70px;
+    }
+    .hero h2 {
+      font-size: 2.5rem; color: white;
+      animation: fadeInDown 1.5s ease;
+    }
+
+    /* About Content */
+    .about {
+      padding: 80px 50px;
+      max-width: 1100px; margin: auto;
+    }
+    .about section {
+      margin-bottom: 60px;
+      animation: fadeInUp 1.5s ease;
+    }
+    .about h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: #2c3e50;
+      border-left: 5px solid #1abc9c;
+      padding-left: 10px;
+    }
+    .about p {
+      margin-bottom: 15px;
+      color: #555;
+      font-size: 1.05rem;
+    }
+
+    /* Principal's Message */
+    .principal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 25px;
+    }
+    .principal img {
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .principal-text {
+      flex: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .about { padding: 50px 20px; }
+      .principal { flex-direction: column; text-align: center; }
+      .principal img { margin-bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+ <header>
+  <h1>ST.FRANKS INT. SCHOOL</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="admissions.html">Admissions</a></li>
+      <li><a href="academics.html">Academics</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="news.html">News & Events</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>About Our School</h2>
+  </section>
+
+  <!-- About Content -->
+  <section class="about">
+    <section>
+      <h3>Our Mission</h3>
+      <p>To provide high-quality, inclusive, and holistic education that nurtures academic excellence, creativity, and character development in all students.</p>
+    </section>
+
+    <section>
+      <h3>Our Vision</h3>
+      <p>To be a leading center of learning that empowers students to become lifelong learners, innovative thinkers, and responsible global citizens.</p>
+    </section>
+
+    <section>
+      <h3>Our Core Values</h3>
+      <p>We are guided by Integrity, Respect, Excellence, Innovation, and Service. These values define our culture and shape the educational experience we offer.</p>
+    </section>
+
+    <section class="principal">
+       <img src="assets/frank.jpg" alt="Author 1">
+      <div class="principal-text">
+        <h3>Principal’s Message</h3>
+        <p>Welcome to ST.FRANKS INT. SCHOOL. We are committed to creating an environment where every child is valued, inspired, and challenged to achieve their full potential. Our dedicated staff work tirelessly to provide a balanced education that emphasizes academics, creativity, and character. Together, we strive to prepare students for success in a rapidly changing world.</p>
+        <p><strong>- Dr. Frank Ofosu, Principal</strong></p>
+      </div>
+	  
+    </section>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 My School. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
